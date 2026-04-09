@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Congreso 2026 · UMG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f5f3;
+      --bg-tertiary: #f0ede8;
+      --text-primary: #1a1a18;
+      --text-secondary: #6b6b68;
+      --border-soft: rgba(0,0,0,0.1);
+      --border-med: rgba(0,0,0,0.18);
+      --blue: #185FA5;
+      --blue-light: #E6F1FB;
+      --blue-dark: #042C53;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-primary: #1a1a18;
+        --bg-secondary: #232320;
+        --bg-tertiary: #2c2c2a;
+        --text-primary: #f0ede8;
+        --text-secondary: #9a9a96;
+        --border-soft: rgba(255,255,255,0.1);
+        --border-med: rgba(255,255,255,0.18);
+        --blue-light: #0c3257;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .9rem 2rem;
+      border-bottom: .5px solid var(--border-soft);
+      background: var(--bg-primary);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-right { display: flex; gap: 8px; }
+    .btn-ghost {
+      background: transparent;
+      border: .5px solid var(--border-med);
+      border-radius: 7px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-ghost:hover { background: var(--bg-secondary); }
+    .btn-solid {
+      background: var(--blue);
+      border: none;
+      border-radius: 7px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 4rem 2rem 3.5rem;
+      background: var(--bg-primary);
+      position: relative;
+      overflow: hidden;
+      border-bottom: .5px solid var(--border-soft);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+      background-size: 44px 44px;
+      opacity: .5;
+    }
+    .hero-accent {
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(24,95,165,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; max-width: 820px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 5px;
+      margin-bottom: 1.4rem;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: var(--blue-dark);
+      margin-bottom: 1.1rem;
+    }
+    @media (prefers-color-scheme: dark) { h1 { color: #B5D4F4; } }
+    h1 span { color: var(--blue); }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+    .hero-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-lg {
+      padding: 13px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 9px;
+      font-family: 'Space Grotesk', sans-serif;
+      cursor: pointer;
+      border: none;
+      transition: opacity .2s, transform .1s;
+    }
+    .btn-lg:active { transform: scale(.98); }
+    .btn-lg-primary { background: var(--blue); color: #fff; }
+    .btn-lg-outline { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: .5px solid var(--border-soft);
+      background: var(--bg-secondary);
+    }
+    .stat {
+      padding: 1.2rem 1rem;
+      border-right: .5px solid var(--border-soft);
+      text-align: center;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-n {
+      font-family: 'Syne', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue);
+      display: block;
+    }
+    .stat-l {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* ── SECTIONS ── */
+    .sec { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; }
+    .sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 2rem; }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      color: var(--text-primary);
+    }
+
+    /* ── AGENDA ── */
+    .agenda-grid { display: flex; flex-direction: column; gap: 10px; }
+    .ag-item {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 1rem 1.2rem;
+      background: var(--bg-primary);
+      border: .5px solid var(--border-soft);
+      border-radius: 10px;
+      transition: border-color .2s;
+    }
+    .ag-item:hover { border-color: var(--blue); }
+    .ag-time { font-size: 13px; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; }
+    .ag-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+    .ag-spk { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+    .track { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 4px; white-space: nowrap; }
+    .t1 { background: #E6F1FB; color: #0C447C; }
+    .t2 { background: #E1F5EE; color: #085041; }
+    .t3 { background: #EEEDFE; color: #3C3489; }
+    .t4 { background: #F1EFE8; color: #444441; }
+
+    /* ── SPEAKERS ── */
+    .spk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
+    .spk-card {
+      background: var(--bg-primary);
+      border: .5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+      transition: border-color .2s;
+    }
+    .spk-card:hover { border-color: var(--blue); }
+    .avatar {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 17px;
+      font-family: 'Syne', sans-serif;
+    }
+    .av1 { background: #E6F1FB; color: #0C447C; }
+    .av2 { background: #E1F5EE; color: #085041; }
+    .av3 { background: #EEEDFE; color: #3C3489; }
+    .av4 { background: #FAECE7; color: #712B13; }
+    .spk-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .spk-role { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+    .spk-topic {
+      font-size: 11px; color: var(--blue);
+      background: var(--blue-light);
+      padding: 3px 8px; border-radius: 4px;
+      display: inline-block; margin-top: 7px; font-weight: 500;
+    }
+
+    /* ── STEPS ── */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .step-card {
+      background: var(--bg-primary);
+      border: .5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .step-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px; font-weight: 800;
+      color: var(--blue); background: var(--blue-light);
+      width: 26px; height: 26px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .step-icon { font-size: 22px; margin-bottom: 8px; display: block; }
+    .step-title { font-size: 14px; font-weight: 600; margin-bottom: 5px; color: var(--text-primary); }
+    .step-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ── PAYMENT ── */
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pay-card {
+      background: var(--bg-primary);
+      border: .5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .pay-card.featured { border: 2px solid var(--blue); }
+    .pay-icon { font-size: 24px; margin-bottom: 10px; display: block; }
+    .pay-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--text-primary); }
+    .pay-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+    .pay-steps { margin-top: 10px; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .pay-steps li { font-size: 12px; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 6px; }
+    .pay-steps li::before { content: "→"; color: var(--blue); font-weight: 700; flex-shrink: 0; }
+    .info-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      border: .5px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, #042C53 0%, #185FA5 100%);
+      padding: 3.5rem 2rem;
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -1px;
+      margin-bottom: .75rem;
+    }
+    .cta-band p { font-size: 15px; color: rgba(255,255,255,.75); margin-bottom: .5rem; }
+    .cta-price { font-size: 13px; color: rgba(255,255,255,.6); margin-bottom: 2rem; display: block; }
+    .cta-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-white {
+      background: #fff; color: var(--blue);
+      border: none; border-radius: 9px;
+      padding: 14px 32px; font-size: 15px; font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif; cursor: pointer;
+    }
+    .btn-white-outline {
+      background: transparent; color: #fff;
+      border: 1.5px solid rgba(255,255,255,.5);
+      border-radius: 9px; padding: 14px 28px;
+      font-size: 14px; font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif; cursor: pointer;
+    }
+
+    /* ── MODAL ── */
+    .modal-bg {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.55);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--bg-primary);
+      border-radius: 14px;
+      border: .5px solid var(--border-soft);
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: transparent;
+      border: .5px solid var(--border-med);
+      border-radius: 6px;
+      width: 28px; height: 28px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px; font-weight: 800;
+      margin-bottom: .4rem;
+      letter-spacing: -.5px;
+      color: var(--text-primary);
+    }
+    .modal-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      font-size: 12px; font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase; letter-spacing: .8px;
+      display: block; margin-bottom: 5px;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: 'Space Grotesk', sans-serif;
+      border: .5px solid var(--border-med);
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(24,95,165,.12);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tabs {
+      display: flex;
+      border: .5px solid var(--border-med);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+    .tab-btn {
+      flex: 1; padding: 9px;
+      font-size: 13px; font-weight: 500;
+      font-family: 'Space Grotesk', sans-serif;
+      background: transparent; border: none;
+      cursor: pointer; color: var(--text-secondary);
+      transition: background .2s, color .2s;
+    }
+    .tab-btn.active { background: var(--blue); color: #fff; font-weight: 600; }
+    .pay-section {
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .pay-section strong { color: var(--text-primary); display: block; margin-bottom: 6px; }
+    .pay-section input {
+      width: 100%; padding: 8px 10px;
+      font-size: 14px;
+      border: .5px solid var(--border-med);
+      border-radius: 7px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Space Grotesk', sans-serif;
+      outline: none;
+      margin-top: 8px;
+    }
+    .charlas-list {
+      display: flex; flex-direction: column; gap: 6px;
+      max-height: 200px; overflow-y: auto;
+      margin-top: .5rem;
+    }
+    .charla-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 8px 10px;
+      border: .5px solid var(--border-soft);
+      border-radius: 7px; cursor: pointer;
+      transition: border-color .2s;
+    }
+    .charla-item:hover { border-color: var(--blue); }
+    .charla-item input[type=checkbox] { margin-top: 2px; accent-color: var(--blue); }
+    .charla-item-name { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+    .charla-item-time { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
+    .submit-btn {
+      width: 100%; padding: 13px;
+      background: var(--blue); color: #fff;
+      border: none; border-radius: 9px;
+      font-size: 15px; font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+      cursor: pointer; margin-top: .5rem;
+      transition: opacity .2s;
+    }
+    .submit-btn:hover { opacity: .9; }
+    .switch-link {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+    .switch-link span { color: var(--blue); font-weight: 600; }
+
+    /* ── FOOTER ── */
+    .footer-bar {
+      border-top: .5px solid var(--border-soft);
+      padding: 1.4rem 2rem;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+      background: var(--bg-primary);
+    }
+    .footer-logo { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: var(--blue); }
+    .footer-copy { font-size: 12px; color: var(--text-secondary); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .pay-grid { grid-template-columns: 1fr; }
+      .ag-item { grid-template-columns: 72px 1fr; }
+      .track { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <span class="nav-logo">CONGRESO 2026 · UMG</span>
+    <ul class="nav-links">
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#ponentes">Ponentes</a></li>
+      <li><a href="#inscripcion">Cómo inscribirse</a></li>
+      <li><a href="#pago">Pago</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-ghost" onclick="openModal('login')">Iniciar sesión</button>
+      <button class="btn-solid" onclick="openModal('register')">Inscribirme</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-accent"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Inscripciones abiertas
+      </div>
+      <h1>CONGRESO<br><span>2026</span> UMG</h1>
+      <p class="hero-sub">El evento académico más importante del año. Elige las charlas de tu interés, realiza tu pago y confirma tu asistencia con tecnología QR.</p>
+      <div class="hero-meta">
+        <span class="meta-chip">📅 15–17 de octubre, 2026</span>
+        <span class="meta-chip">📍 Campus Central UMG</span>
+        <span class="meta-chip">🎤 12 ponentes</span>
+        <span class="meta-chip">⏱ 30+ charlas simultáneas</span>
+      </div>
+      <div class="hero-ctas">
+        <button class="btn-lg btn-lg-primary" onclick="openModal('register')">Inscribirme al congreso</button>
+        <button class="btn-lg btn-lg-outline" onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})">Ver agenda</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><span class="stat-n">3</span><span class="stat-l">Días</span></div>
+    <div class="stat"><span class="stat-n">12</span><span class="stat-l">Ponentes</span></div>
+    <div class="stat"><span class="stat-n">30+</span><span class="stat-l">Charlas</span></div>
+    <div class="stat"><span class="stat-n">500</span><span class="stat-l">Participantes</span></div>
+    <div class="stat"><span class="stat-n">QR</span><span class="stat-l">Control asistencia</span></div>
+  </div>
+
+  <!-- AGENDA -->
+  <section class="sec" id="agenda">
+    <div class="sec-head"><span class="tag">Programa</span><span class="sec-title">Agenda del evento</span></div>
+    <div class="agenda-grid">
+      <div class="ag-item">
+        <span class="ag-time">8:00 AM</span>
+        <div><div class="ag-name">Registro y bienvenida</div><div class="ag-spk">Comité organizador UMG</div></div>
+        <span class="track t4">General</span>
+      </div>
+      <div class="ag-item">
+        <span class="ag-time">9:00 AM</span>
+        <div><div class="ag-name">IA en la educación superior</div><div class="ag-spk">Dr. Carlos Méndez — MIT</div></div>
+        <span class="track t1">Tecnología</span>
+      </div>
+      <div class="ag-item">
+        <span class="ag-time">10:30 AM</span>
+        <div><div class="ag-name">Ciberseguridad y datos académicos</div><div class="ag-spk">Ing. Sofía Torres — Microsoft LAT</div></div>
+        <span class="track t1">Tecnología</span>
+      </div>
+      <div class="ag-item">
+        <span class="ag-time">11:00 AM</span>
+        <div><div class="ag-name">Liderazgo y emprendimiento universitario</div><div class="ag-spk">Lic. Ana Ramírez — INCAE</div></div>
+        <span class="track t2">Negocios</span>
+      </div>
+      <div class="ag-item">
+        <span class="ag-time">1:00 PM</span>
+        <div><div class="ag-name">Almuerzo de networking</div><div class="ag-spk">Área de comedores, Campus Central</div></div>
+        <span class="track t4">Descanso</span>
+      </div>
+      <div class="ag-item">
+        <span class="ag-time">2:30 PM</span>
+        <div><div class="ag-name">Transformación digital en Centroamérica</div><div class="ag-spk">Ing. Roberto Lima — Google LAT</div></div>
+        <span class="track t1">Tecnología</span>
+      </div>
+      <div class="ag-item">
+        <span class="ag-time">4:30 PM</span>
+        <div><div class="ag-name">Investigación e innovación social</div><div class="ag-spk">Dra. María Fuentes — USAC</div></div>
+        <span class="track t3">Innovación</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PONENTES -->
+  <section class="sec" id="ponentes" style="padding-top:0">
+    <div class="sec-head"><span class="tag">Expertos</span><span class="sec-title">Ponentes invitados</span></div>
+    <div class="spk-grid">
+      <div class="spk-card"><div class="avatar av1">CM</div><div class="spk-name">Dr. Carlos Méndez</div><div class="spk-role">Investigador — MIT</div><span class="spk-topic">IA & Educación</span></div>
+      <div class="spk-card"><div class="avatar av2">AR</div><div class="spk-name">Lic. Ana Ramírez</div><div class="spk-role">Directora — INCAE</div><span class="spk-topic">Liderazgo</span></div>
+      <div class="spk-card"><div class="avatar av3">RL</div><div class="spk-name">Ing. Roberto Lima</div><div class="spk-role">Lead Engineer — Google</div><span class="spk-topic">Transformación digital</span></div>
+      <div class="spk-card"><div class="avatar av4">MF</div><div class="spk-name">Dra. María Fuentes</div><div class="spk-role">Investigadora — USAC</div><span class="spk-topic">Innovación social</span></div>
+    </div>
+  </section>
+
+  <!-- CÓMO INSCRIBIRSE -->
+  <section class="sec" id="inscripcion" style="padding-top:0">
+    <div class="sec-head"><span class="tag">Proceso</span><span class="sec-title">Cómo inscribirse</span></div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <span class="step-icon">👤</span>
+        <div class="step-title">Crea tu cuenta</div>
+        <div class="step-desc">Regístrate con tu nombre, correo y tipo de participante (alumno UMG o externo).</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <span class="step-icon">📚</span>
+        <div class="step-title">Selecciona charlas</div>
+        <div class="step-desc">Elige las charlas de tu interés. El sistema evita automáticamente conflictos de horario.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <span class="step-icon">💳</span>
+        <div class="step-title">Realiza tu pago</div>
+        <div class="step-desc">Paga en efectivo con código único o sube tu comprobante de transferencia bancaria.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <span class="step-icon">✅</span>
+        <div class="step-title">Confirmación QR</div>
+        <div class="step-desc">Con el pago validado, en el evento escanea el QR dinámico para registrar tu asistencia.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODOS DE PAGO -->
+  <section class="sec" id="pago" style="padding-top:0">
+    <div class="sec-head"><span class="tag">Pago</span><span class="sec-title">Métodos de pago aceptados</span></div>
+    <div class="pay-grid">
+      <div class="pay-card featured">
+        <span class="pay-icon">💵</span>
+        <div class="pay-title">Efectivo — Código de pago</div>
+        <div class="pay-desc">Obtén un código único al realizar tu pago en efectivo en caja.</div>
+        <ul class="pay-steps">
+          <li>Realiza el pago en caja autorizada</li>
+          <li>Recibirás un código único personal</li>
+          <li>Ingrésalo en tu perfil del sistema</li>
+          <li>El sistema valida y activa tu inscripción al instante</li>
+        </ul>
+      </div>
+      <div class="pay-card">
+        <span class="pay-icon">🏦</span>
+        <div class="pay-title">Transferencia bancaria</div>
+        <div class="pay-desc">Transfiere y sube tu comprobante para revisión por un administrador.</div>
+        <ul class="pay-steps">
+          <li>Realiza la transferencia al número de cuenta oficial</li>
+          <li>Sube foto o PDF del comprobante</li>
+          <li>Un administrador valida el pago (24–48h)</li>
+          <li>Recibirás notificación de aprobación</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-box">
+      ℹ️ Tu inscripción queda <strong style="display:inline;color:var(--text-primary)">pendiente</strong> hasta que el pago sea validado. Las charlas seleccionadas se reservan durante ese período.
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="cta-band">
+    <h2>¿Listo para el Congreso 2026?</h2>
+    <p>Selecciona tus charlas, paga y asegura tu lugar</p>
+    <span class="cta-price">Inscripción sujeta a validación de pago · Cupos limitados por charla</span>
+    <div class="cta-btns">
+      <button class="btn-white" onclick="openModal('register')">Crear cuenta e inscribirme</button>
+      <button class="btn-white-outline" onclick="openModal('login')">Ya tengo cuenta — Ingresar</button>
+    </div>
+  </div>
+
+  <footer class="footer-bar">
+    <span class="footer-logo">CONGRESO 2026 · UMG</span>
+    <span class="footer-copy">© 2026 Universidad Mariano Gálvez de Guatemala</span>
+  </footer>
+
+  <!-- MODAL REGISTRO -->
+  <div class="modal-bg" id="modal-register">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('register')">✕</button>
+      <h3>Crear cuenta</h3>
+      <p class="modal-sub">Regístrate para inscribirte al Congreso 2026 UMG</p>
+      <div class="form-row">
+        <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+        <div class="form-group"><label>Apellido</label><input type="text" placeholder="Tu apellido"></div>
+      </div>
+      <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="correo@ejemplo.com"></div>
+      <div class="form-group">
+        <label>Tipo de participante</label>
+        <select>
+          <option value="">Selecciona...</option>
+          <option>Alumno UMG</option>
+          <option>Participante externo</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Contraseña</label><input type="password" placeholder="Mínimo 8 caracteres"></div>
+      <div class="form-group">
+        <label>Selecciona tus charlas</label>
+        <div class="charlas-list">
+          <label class="charla-item">
+            <input type="checkbox">
+            <div><div class="charla-item-name">IA en la educación superior</div><div class="charla-item-time">9:00 – 10:00 AM · Dr. Carlos Méndez</div></div>
+          </label>
+          <label class="charla-item">
+            <input type="checkbox">
+            <div><div class="charla-item-name">Ciberseguridad y datos académicos</div><div class="charla-item-time">10:30 – 11:30 AM · Ing. Sofía Torres</div></div>
+          </label>
+          <label class="charla-item">
+            <input type="checkbox">
+            <div><div class="charla-item-name">Liderazgo y emprendimiento universitario</div><div class="charla-item-time">11:00 AM – 12:00 PM · Lic. Ana Ramírez</div></div>
+          </label>
+          <label class="charla-item">
+            <input type="checkbox">
+            <div><div class="charla-item-name">Transformación digital en Centroamérica</div><div class="charla-item-time">2:30 – 3:30 PM · Ing. Roberto Lima</div></div>
+          </label>
+          <label class="charla-item">
+            <input type="checkbox">
+            <div><div class="charla-item-name">Investigación e innovación social</div><div class="charla-item-time">4:30 – 5:30 PM · Dra. María Fuentes</div></div>
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Método de pago</label>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(this,'cash')">💵 Efectivo</button>
+          <button class="tab-btn" onclick="switchTab(this,'transfer')">🏦 Transferencia</button>
+        </div>
+        <div id="pay-cash" class="pay-section">
+          <strong>Código de pago en efectivo</strong>
+          Ingresa el código único que recibiste al realizar tu pago en caja.
+          <input type="text" placeholder="Ej: CONG-2026-XXXX">
+        </div>
+        <div id="pay-transfer" class="pay-section" style="display:none">
+          <strong>Comprobante de transferencia</strong>
+          Sube una foto o PDF de tu comprobante. Tu inscripción quedará pendiente hasta que un administrador la apruebe.<br><br>
+          <input type="file" accept="image/*,.pdf">
+        </div>
+      </div>
+      <button class="submit-btn">Enviar inscripción</button>
+      <p class="switch-link" onclick="closeModal('register'); openModal('login')">
+        ¿Ya tienes cuenta? <span>Inicia sesión aquí</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN -->
+  <div class="modal-bg" id="modal-login">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('login')">✕</button>
+      <h3>Iniciar sesión</h3>
+      <p class="modal-sub">Accede para ver tus charlas y estado de pago</p>
+      <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="correo@ejemplo.com"></div>
+      <div class="form-group"><label>Contraseña</label><input type="password" placeholder="Tu contraseña"></div>
+      <button class="submit-btn">Ingresar</button>
+      <p class="switch-link" onclick="closeModal('login'); openModal('register')">
+        ¿Aún no tienes cuenta? <span>Regístrate aquí</span>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function openModal(type) {
+      document.getElementById('modal-' + type).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(type) {
+      document.getElementById('modal-' + type).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function switchTab(btn, type) {
+      btn.closest('.tabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('pay-cash').style.display = type === 'cash' ? 'block' : 'none';
+      document.getElementById('pay-transfer').style.display = type === 'transfer' ? 'block' : 'none';
+    }
+    document.querySelectorAll('.modal-bg').forEach(bg => {
+      bg.addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
